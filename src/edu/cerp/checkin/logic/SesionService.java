@@ -1,6 +1,7 @@
 package edu.cerp.checkin.logic;
 
 import edu.cerp.checkin.model.Inscripcion;
+import edu.cerp.checkin.persistencia.ArchivoManager;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -15,6 +16,7 @@ public class SesionService {
         if (documento == null) documento = "";
         if (curso == null || curso.isBlank()) curso = "Prog 1";
         inscripciones.add(new Inscripcion(nombre.trim(), documento.trim(), curso.trim(), LocalDateTime.now()));
+        edu.cerp.checkin.persistencia.ArchivoManager.guardarDatos(this);
     }
 
     public SesionService() {
@@ -28,6 +30,11 @@ public class SesionService {
         return inscripciones.stream()
                 .filter(i -> i.getNombre().toLowerCase().contains(s) || i.getDocumento().toLowerCase().contains(s))
                 .collect(Collectors.toList());
+    }
+
+    /* Permite agregar inscripciones cuando cargamos desde archivo */
+    public void agregarInscripcion(Inscripcion i) {
+        inscripciones.add(i);
     }
 
     public String resumen() {

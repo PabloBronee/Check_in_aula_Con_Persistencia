@@ -3,22 +3,42 @@ package edu.cerp.checkin;
 import edu.cerp.checkin.console.MainConsole;
 import edu.cerp.checkin.logic.SesionService;
 import edu.cerp.checkin.ui.CheckInGUI;
+import edu.cerp.checkin.persistencia.ArchivoManager;
 
 public class App {
     public static void main(String[] args) {
+
+        // Por defecto: modo GUI
         boolean usarGui = true;
-        for (String a : args) if ("--gui".equalsIgnoreCase(a)) usarGui = true;
 
+        // Si se pasa --gui → modo GUI
+        for (String a : args) {
+            if ("--gui".equalsIgnoreCase(a)) {
+                usarGui = true;
+            }
+        }
+
+        // Creamos el servicio
         SesionService service = new SesionService();
-        service.cargarDatosDemo(); // datos de prueba
 
+        // Cargar datos guardados previamente
+        ArchivoManager.cargarDatos(service);
+
+        // Si no existen datos, podés volver a cargar demo (opcional):
+        // service.cargarDatosDemo();
+
+        // Ejecutar GUI o Consola
         if (usarGui) {
-            // TODO (AHORA): crear edu.cerp.checkin.ui.CheckInGUI con método estático show(service)
-            // y descomentar la línea siguiente para lanzar tu GUI.
             CheckInGUI.show(service);
-            // System.out.println("⚠ GUI no implementada. Corre sin --gui para usar consola.");
         } else {
             MainConsole.run(service);
         }
+
+        // Guardar datos al finalizar el programa
+        // (Si la ejecución termina correctamente)
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            ArchivoManager.guardarDatos(service);
+        }));
     }
 }
+

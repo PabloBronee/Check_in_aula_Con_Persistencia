@@ -4,6 +4,11 @@
 🔗 **Entrega**: **link a un repositorio GitHub** con el proyecto que **compila y corre por consola**. Además, **agregar ahora** un archivo de GUI y modificar el `main` para poder ejecutarlo con `--gui`.
 
 ---
+##  Sobre la persistencia
+
+Personalmente decidi utilizar CSV para gestionar la presistencia local. Principalmente por que me parecio lo mas accesible.
+
+---
 
 ## 📍 Contexto mínimo
 
